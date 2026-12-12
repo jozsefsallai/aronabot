@@ -5,8 +5,8 @@ import onClientReady from "../events/clientReady";
 import {
   ActivityType,
   Client as Discord,
-  IntentsBitField,
   type Interaction,
+  Options,
   Routes,
 } from "discord.js";
 import { REST } from "@discordjs/rest";
@@ -28,7 +28,27 @@ class Client {
 
   constructor() {
     this.client = new Discord({
-      intents: [IntentsBitField.Flags.Guilds],
+      intents: [],
+      makeCache: Options.cacheWithLimits({
+        ...Options.DefaultMakeCacheSettings,
+        ApplicationCommandManager: 0,
+        BaseGuildEmojiManager: 0,
+        GuildEmojiManager: 0,
+        GuildStickerManager: 0,
+        GuildMemberManager: 0,
+        GuildScheduledEventManager: 0,
+        MessageManager: 0,
+        PresenceManager: 0,
+        ReactionManager: 0,
+        StageInstanceManager: 0,
+        ThreadManager: 0,
+        ThreadMemberManager: 0,
+        UserManager: {
+          maxSize: 0,
+          keepOverLimit: (user) => user.id === user.client.user.id,
+        },
+        VoiceStateManager: 0,
+      }),
     });
 
     this.rest = new REST({ version: "9" }).setToken(config.bot.token);

@@ -11,7 +11,7 @@
     "format": "biome format . --write",
     "prepack": "bun run build",
     "dev": "bun --watch run src/index.ts",
-    "start": "bun run src/index.ts",
+    "start": "bun --smol run src/index.ts",
     "db:generate": "prisma generate",
     "jobs:dev": "trigger dev",
     "jobs:deploy": "trigger deploy",
