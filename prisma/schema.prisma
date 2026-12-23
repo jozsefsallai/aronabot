@@ -79,6 +79,7 @@ enum Club {
   DivingClub
   Class183
   AssemblyOfArts
+  GardeningClub
   EmptyClub
 }
 
@@ -189,6 +190,12 @@ enum ItemRarity {
   R
   SR
   SSR
+}
+
+enum FurnitureCategory {
+  Furnitures
+  Decorations
+  Interiors
 }
 
 enum ParcelType {
@@ -517,11 +524,12 @@ model StudentSkill {
   parent   StudentSkill?  @relation("StudentSkillChildren", fields: [parentId], references: [id])
   children StudentSkill[] @relation("StudentSkillChildren")
 
-  iconName   String
-  maxLevel   Int
-  levelCount Int
-  costs      Int[]
-  stats      String[]
+  iconName    String
+  cardTexture String?
+  maxLevel    Int
+  levelCount  Int
+  costs       Int[]
+  stats       String[]
 
   texts   StudentSkillText[]
   effects StudentSkillEffect[]
@@ -593,7 +601,7 @@ model SkillEffectText {
 
   name        String
   description String?
-  suffix      String? // e.g. [0]秒間持続, where [0] is the {d:…} parameter
+  suffix      String? // e.g. [0]秒間持続, where [0] is the {d:...} parameter
   isOfficial  Boolean @default(true) // false for curated names
 
   @@id([effectId, locale])
@@ -677,6 +685,24 @@ model GameItem {
   tier              Int? // equipment tier
 
   @@id([parcelType, itemId])
+}
+
+model Furniture {
+  id Int @id // FurnitureExcel.Id
+
+  name   String?
+  nameJP String?
+  nameKR String?
+  nameTW String?
+  nameTH String?
+
+  iconName String // icon texture, e.g. My_Gamecenter_01_P_Hockey
+  rarity   ItemRarity
+  category FurnitureCategory
+
+  studentIds String[] @default([]) // Student.id of the students who interact with it
+
+  isReleasedGlobal Boolean @default(false)
 }
 
 model Banner {

@@ -124,6 +124,7 @@ export const localizeTable = {
       DivingClub: "Diving Club",
       Class183: "Spec Ops No. 183",
       AssemblyOfArts: "Assembly of Arts",
+      GardeningClub: "Gardening Club",
       EmptyClub: "None",
     },
 
